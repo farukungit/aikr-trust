@@ -168,6 +168,24 @@ Source: ARIA CG hiring use case thread, "Introduction and a hiring use case for 
 | AMEP | Answers "what was in force at the time of each effect" for the hiring scenario extended by one delegation hop (HR lead → hiring agent → scheduling agent → calendar service). Checks that scope only narrows, re-delegation needs the right, depth decreases, and upstream revocation status is fresh at the action. A named person's closure can be an ApprovalBinding bound to that effect (§5.10). [20 signed vectors](https://github.com/stafordtituss/amep/tree/v0.3.0a2/interop/w3c-agent-identity/delegation-continuity), mapped to ARIA §4, §6 and §7, for example `within-bounds` (`preserved`), `root-revoked-before-action` (`violated`), `revoked-after-the-action` (`preserved`), `identity-only` and `stale-status` (`unresolved`). | Operator and accountable organisation (ARIA's registry). The referral, receipt, acknowledgement and acceptance steps are not separate AMEP objects; only the executed effect and its approval are. | 2 (posted to public-agent-identity on 17 Nov 2026) |
 | Other protocols | To be completed | | |
 
+## UC-10 Physical evidence that is signed but no longer true
+
+Source: Faruk Musa, contributed on Larry Lewis's invitation to the Trust KR task force. The scenario comes from an ESP32 frost-protection controller that decides whether to switch on a costly actuator (irrigation or heating) from a single on-site temperature sensor and an external forecast.
+
+- **Scenario**: the controller's own sensor reports a falling temperature and asks to start the actuator. The sensor's signature is valid and its key is the right one, but its readings have drifted. An independent forecast, signed by a different party, says no frost is expected. Nothing has been revoked and no status service reports a problem. The two sources simply disagree. The mirror case is worse: the sensor reads warm while the forecast warns of frost, and doing nothing causes loss that cannot be undone. A person is reachable, but only some of the time.
+- **Expected decision**: do not let either source win by default. The proposition that the evidence still describes the world is `unknown`, and the policy's `onUnknown` says what happens next: the actuator holds (`pause`) and the case is escalated to a person. The two directions need not share one `onUnknown`: the cost of acting without need is compensable, the cost of not acting may be irreversible, so the policy may release sooner in the second case. If a person releases the action, the release names the mandate it falls under and states that the plausibility check was undetermined, not that it held. If the check was never run, the record says so.
+- **Evidence to record**: each reading with its source, time and whether it was measured by the controller or inferred or forecast by another party; the plausibility check (sensor against forecast and against a second sensor if there is one) with its result (`holds`, `does not hold`, `undetermined` or `not performed`) and the date the check was last run against an input built to make it fail; the policy and its `onUnknown` rule; what the person was shown when releasing, who released, when, and under which mandate; the action taken and its reversibility.
+- **Field groups**: Evidence, Policy, Mandate and authority, Lifecycle, Parties.
+
+How this differs from UC-01 to UC-09: UC-02, UC-03 and UC-06 concern evidence that fails because an issuer, key or status signal says so. Here every signature verifies and no signal fires, because the evidence fails by drifting away from the physical world. UC-04 asks whether an approval exists and is bound to the action. Here the approval exists, but it is only as good as what the approver was shown, so that must be recorded. UC-08 asks what happened later. Here the question is what the decision rested on and whether the check that should have caught the drift was run.
+
+| Protocol | What the protocol does | Left to the application | Evidence level |
+|---|---|---|---|
+| ARIA 1.0 / ARIA AP | To be completed | | |
+| ATP | To be completed | | |
+| AMEP | To be completed | | |
+| Other protocols | To be completed | | |
+
 ---
 
 ## Open questions for the task force
