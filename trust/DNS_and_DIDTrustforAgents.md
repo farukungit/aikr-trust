@@ -26,7 +26,7 @@ An agent is trusted because it can prove control of keys listed in its DID docum
 
 The [Agent Trust Protocol specs](https://w3c-cg.github.io/atp/specs/) from Larry Lewis's ATP CG are drafts in this line. [did:atp](https://w3c-cg.github.io/atp/specs/did-atp/) binds an Ed25519 key and a post-quantum ML-DSA-65 key into one identifier, and trust levels travel as an ATP Trust Credential. Rotating either key produces a new DID.
 
-Resolution is inherited unchanged from did:wba: the `did.json` document is fetched from the domain named in the identifier. The specs state the lineage did:web, then did:wba, then did:atp. They do not mention DNS, DNSSEC or how that web retrieval is secured, and they leave revocation open.
+Resolution is inherited unchanged from did:wba: the `did.json` document is fetched from the domain named in the identifier. The specs state the lineage did:web, then did:wba, then did:atp. They do not mention DNS, DNSSEC or how that web retrieval is secured. Update and deactivation of the identifier follow did:wba. Revocation of trust credentials is specified: the atp-trust draft profiles `credentialStatus` on BitstringStatusList, with revocation and suspension entries (w3c-cg/atp@4c2c371).
 
 The AIKR [vocabulary crosswalk](https://w3c-cg.github.io/aikr/trust/Crosswalk.html) found that the Agent Identity Registry Protocol CG and the ATP CG both define DID-anchored trust negotiation, with no visible coordination between them as of July.
 
@@ -41,7 +41,7 @@ The two lines answer the same question, who stands behind this agent, from oppos
 | Who can withdraw identity | Registrars, registries, CAs (suspension, transfer, lapse) | The controller (rotation, deactivation) or issuers (credential revocation) |
 | Key change | Scheduled rollovers with overlap windows | did:atp: any key change yields a new DID |
 | Failure mode | Resolver missing the current root key fails closed | Web-based methods inherit any weakness in the HTTPS fetch |
-| Revocation signal | Missing or changed records under DNSSEC | Credential status lists; left open in the ATP drafts |
+| Revocation signal | Missing or changed records under DNSSEC | Credential status lists; ATP profiles BitstringStatusList for its trust credentials (revocation and suspension) |
 | Maturity for agents | Record formats pre-1.0; DNSSEC reaches a minority of users | Specs in draft; did:wba deployed through ANP |
 
 ## Bridges
