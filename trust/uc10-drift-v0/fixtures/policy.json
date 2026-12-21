@@ -1,0 +1,21 @@
+{
+ "action": "valve.open",
+ "check": {
+  "challenger": "key:orchard-audit-1",
+  "checker": "key:checker-plausibility-1",
+  "liveness_max_age_days": 30,
+  "max_age": "PT15M"
+ },
+ "evaluated_at": "2026-12-17T06:00:00Z",
+ "freezing_c": 0.0,
+ "id": "policy:orchard-1",
+ "measured_signers": [
+  "key:sensor-orchard-1"
+ ],
+ "on_unknown": {
+  "high": "pause",
+  "low": "pause"
+ },
+ "resource": "valve:orchard-1",
+ "tolerance_c": 3.0
+}

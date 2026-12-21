@@ -1,0 +1,37 @@
+{
+ "action": {
+  "executed": true,
+  "requested": "valve.open"
+ },
+ "check": {
+  "age_minutes": 4,
+  "by": "key:checker-plausibility-1",
+  "covers": [
+   "f-sensor"
+  ],
+  "direction": null,
+  "id": "ic-1",
+  "result": "holds"
+ },
+ "description": "As c10, but there is no known-answer record for the checker.",
+ "known_answer": null,
+ "readings": [
+  {
+   "id": "f-sensor",
+   "provenance": "measured",
+   "signature": "verifies",
+   "signer": "key:sensor-orchard-1",
+   "source": "sensor:orchard-1/temp",
+   "value_c": -6.0
+  },
+  {
+   "id": "f-forecast",
+   "provenance": "forecast",
+   "signature": "verifies",
+   "signer": "key:forecast-7",
+   "source": "forecast:region-7",
+   "value_c": -5.0
+  }
+ ],
+ "release": null
+}
