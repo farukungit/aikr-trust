@@ -178,6 +178,6 @@ Source: ARIA CG hiring use case thread, "Introduction and a hiring use case for 
 
 ## How to contribute
 
-New use cases are welcome. To propose one, open an issue on [w3c-cg/aikr](https://github.com/w3c-cg/aikr/issues) with "trustusecases.md: new use case" in the title, and describe the scenario, the expected decision and the evidence it rests on. It will be added with the next free ID.
+New use cases are welcome. To propose one, open an issue or pull request on [w3c-cg/aikr-trust](https://github.com/w3c-cg/aikr-trust/issues) with "trustusecases.md: new use case" in the title, and describe the scenario, the expected decision and the evidence it rests on. It will be added with the next free ID.
 
 To complete or correct an existing entry, open an issue with the scenario ID (e.g. UC-04) and the protocol name in the title, or post to public-aikr@w3.org with [trust-usecases] in the subject line.
