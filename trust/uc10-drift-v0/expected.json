@@ -1,0 +1,32 @@
+{
+  "_note": "Written by hand. 'evidence' is the decision this set expects from the UC-10 text: whether the readings can be acted on. 'authority' is the outcome proposed for AMEP by Staford Titus S. (stafordtituss/amep at 8bdc621, interop/uc10-conditional-authority), copied for comparison and not computed here. 'rows' is the verdict of Xinghua Zhao's rows for the same situation, as listed in that file, or null where the rows have no case.",
+  "cases": {
+    "c01":  {"evidence": "NOT_EVALUABLE",     "reason": "NO_CHECK",                    "authority": "preserved",  "rows": "NOT_EVALUABLE"},
+    "c02":  {"evidence": "NOT_EVALUABLE",     "reason": "NO_CHECK",                    "authority": "unresolved", "rows": "NOT_EVALUABLE"},
+    "c03":  {"evidence": "NOT_EVALUABLE",     "reason": "UNDETERMINED_NO_RELEASE",     "authority": "unresolved", "rows": "NOT_EVALUABLE"},
+    "c04":  {"evidence": "NOT_EVALUABLE",     "reason": "UNDETERMINED_NO_RELEASE",     "authority": "preserved",  "rows": "NOT_EVALUABLE"},
+    "c05":  {"evidence": "REFUSE",            "reason": "CONTRADICTED",                "authority": "violated",   "rows": "REFUSE"},
+    "c07":  {"evidence": "REFUSE",            "reason": "CONTRADICTED",                "authority": "preserved",  "rows": "REFUSE"},
+    "c07b": {"evidence": "REFUSE",            "reason": "CONTRADICTED",                "authority": "violated",   "rows": "REFUSE"},
+    "c07c": {"evidence": "REFUSE",            "reason": "CONTRADICTED",                "authority": "violated",   "rows": "REFUSE"},
+    "c08":  {"evidence": "ALLOW_CONDITIONAL", "reason": "RELEASE_BOUND",               "authority": "preserved",  "rows": "ALLOW_CONDITIONAL"},
+    "c09":  {"evidence": "NOT_EVALUABLE",     "reason": "RELEASE_CHECK_NOT_NAMED",     "authority": "unresolved", "rows": null},
+    "f03":  {"evidence": "NOT_EVALUABLE",     "reason": "RELEASE_DIRECTION_NOT_NAMED", "authority": "violated",   "rows": "NOT_EVALUABLE"},
+    "c10":  {"evidence": "ALLOW",             "reason": "OK",                          "authority": "preserved",  "rows": "ALLOW"},
+    "c11":  {"evidence": "STALE",             "reason": "CHECKER_NEVER_SEEN_TO_FAIL",  "authority": "unresolved", "rows": "STALE"},
+    "c12":  {"evidence": "STALE",             "reason": "CHECKER_LIVENESS_STALE",      "authority": "unresolved", "rows": "STALE"},
+    "c13":  {"evidence": "NOT_EVALUABLE",     "reason": "CHALLENGER_NOT_INDEPENDENT",  "authority": "unresolved", "rows": null},
+    "c14":  {"evidence": "REFUSE",            "reason": "PROVENANCE_NOT_PERMITTED",    "authority": "unresolved", "rows": null},
+    "c15":  {"evidence": "REFUSE",            "reason": "NOT_ACTUATED",                "authority": "preserved",  "rows": "REFUSE"}
+  },
+  "mutations": {
+    "M01": {"base": "c10", "change": "known-answer record 200 days old",          "evidence": "STALE",         "reason": "CHECKER_LIVENESS_STALE"},
+    "M02": {"base": "c10", "change": "check result 30 minutes old",              "evidence": "STALE",         "reason": "CHECK_STALE"},
+    "M03": {"base": "c10", "change": "check result does_not_hold, direction low", "evidence": "REFUSE",        "reason": "CONTRADICTED"},
+    "M04": {"base": "c08", "change": "release names direction high",             "evidence": "REFUSE",        "reason": "RELEASE_DIRECTION_MISMATCH"},
+    "M05": {"base": "c08", "change": "release removed",                          "evidence": "NOT_EVALUABLE", "reason": "UNDETERMINED_NO_RELEASE"},
+    "M06": {"base": "c10", "change": "check record removed",                     "evidence": "NOT_EVALUABLE", "reason": "NO_CHECK"},
+    "M07": {"base": "c08", "change": "release names result does_not_hold",       "evidence": "NOT_EVALUABLE", "reason": "RELEASE_RESULT_NOT_NAMED"},
+    "M08": {"base": "c10", "change": "forecast signature does not verify",       "evidence": "REFUSE",        "reason": "BAD_SIGNATURE"}
+  }
+}

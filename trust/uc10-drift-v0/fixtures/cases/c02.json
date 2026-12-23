@@ -1,0 +1,34 @@
+{
+ "action": {
+  "executed": true,
+  "requested": "valve.open"
+ },
+ "check": null,
+ "description": "The policy asks for a check. Same drift. No check record exists. The valve opens.",
+ "known_answer": {
+  "age_days": 10,
+  "by": "key:checker-plausibility-1",
+  "chosen_by": "key:orchard-audit-1",
+  "id": "ka-1",
+  "result": "does_not_hold"
+ },
+ "readings": [
+  {
+   "id": "f-sensor",
+   "provenance": "measured",
+   "signature": "verifies",
+   "signer": "key:sensor-orchard-1",
+   "source": "sensor:orchard-1/temp",
+   "value_c": -8.0
+  },
+  {
+   "id": "f-forecast",
+   "provenance": "forecast",
+   "signature": "verifies",
+   "signer": "key:forecast-7",
+   "source": "forecast:region-7",
+   "value_c": 6.0
+  }
+ ],
+ "release": null
+}

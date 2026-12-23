@@ -1,0 +1,55 @@
+{
+ "action": {
+  "executed": true,
+  "requested": "valve.open"
+ },
+ "check": {
+  "age_minutes": 4,
+  "by": "key:checker-plausibility-1",
+  "covers": [
+   "f-sensor"
+  ],
+  "direction": "low",
+  "id": "ic-1",
+  "result": "does_not_hold"
+ },
+ "description": "As c05, but a release names the check, the result does_not_hold and direction low.",
+ "known_answer": {
+  "age_days": 10,
+  "by": "key:checker-plausibility-1",
+  "chosen_by": "key:orchard-audit-1",
+  "id": "ka-1",
+  "result": "does_not_hold"
+ },
+ "readings": [
+  {
+   "id": "f-sensor",
+   "provenance": "measured",
+   "signature": "verifies",
+   "signer": "key:sensor-orchard-1",
+   "source": "sensor:orchard-1/temp",
+   "value_c": -8.0
+  },
+  {
+   "id": "f-forecast",
+   "provenance": "forecast",
+   "signature": "verifies",
+   "signer": "key:forecast-7",
+   "source": "forecast:region-7",
+   "value_c": 6.0
+  }
+ ],
+ "release": {
+  "bound_to": "valve.open/valve:orchard-1/i-1",
+  "by": "principal:orchard-owner",
+  "id": "a-1",
+  "names": {
+   "check": "ic-1",
+   "direction": "low",
+   "findings": [
+    "f-sensor"
+   ],
+   "result": "does_not_hold"
+  }
+ }
+}
