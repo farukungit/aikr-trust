@@ -1,14 +1,14 @@
 # Note on the DIF Delegated Authority Evaluations
 
-This note maps the [DIF Delegated Authority Evaluations draft](https://identity.foundation/delegated-authority-evaluations/) of 17 November 2026 (v1.0-rc1, Decentralized Identity Foundation, Trusted AI Agents Working Group) to the ongoing AI KR CG trust work, led by the knowledge representation of trust note ([kroftrust.md](https://github.com/w3c-cg/aikr/blob/main/trust/kroftrust.md)), and to the AI KR CG landscape crosswalks, including the Agent Trust Protocols and Specifications Explorer and the cross-protocol use cases.
+This note maps the [DIF Delegated Authority Evaluations draft](https://identity.foundation/delegated-authority-evaluations/) of 17 November 2026 (v1.0-rc1, Decentralized Identity Foundation, Trusted AI Agents Working Group) to the ongoing AI KR CG trust work, led by the knowledge representation of trust note ([kroftrust.md](https://github.com/w3c-cg/aikr-trust/blob/main/trust/kroftrust.md)), and to the AI KR CG landscape crosswalks, including the Agent Trust Protocols and Specifications Explorer and the cross-protocol use cases.
 
 For cross-referencing (all drafts):
-- Draft report on the knowledge representation of trust: https://w3c-cg.github.io/aikr/trust/kroftrust.html
-- Agent Trust Protocols and Specifications Explorer, mapping ARIA, did:atp and other agent trust and identity specifications by coverage and maturity: https://w3c-cg.github.io/aikr/trust/trustinitiativeexplorer.html
-- W3C AI KR Trust Record visualiser, with its Mappings tab showing which protocol fields match each part of the record: https://w3c-cg.github.io/aikr/trust/AI_Agent_Trust_Record.html#mappings
+- Draft report on the knowledge representation of trust: https://w3c-cg.github.io/aikr-trust/trust/kroftrust.html
+- Agent Trust Protocols and Specifications Explorer, mapping ARIA, did:atp and other agent trust and identity specifications by coverage and maturity: https://w3c-cg.github.io/aikr-trust/trust/trustinitiativeexplorer.html
+- W3C AI KR Trust Record visualiser, with its Mappings tab showing which protocol fields match each part of the record: https://w3c-cg.github.io/aikr-trust/trust/AI_Agent_Trust_Record.html#mappings
 - W3C AI KR Trust Record checker: [link to be added]
-- Case library of cross-protocol use cases: https://github.com/w3c-cg/aikr/blob/main/trust/trustusecases.md
-- Trust KR task force, listing everyone who has contributed: https://github.com/w3c-cg/aikr/blob/main/trust/trust-kr-taskforce.md
+- Case library of cross-protocol use cases: https://github.com/w3c-cg/aikr-trust/blob/main/trust/trustusecases.md
+- Trust KR task force, listing everyone who has contributed: https://github.com/w3c-cg/aikr-trust/blob/main/trust/trust-kr-taskforce.md
 
 ## Contents
 
@@ -124,7 +124,7 @@ Gaps listed for future work, in the order the report gives: a standard policy an
 | 7 Self-revocability | Lifecycle |
 | 8 Proof of possession | Interface and keys |
 
-**Links to [trustusecases.md](https://github.com/w3c-cg/aikr/blob/main/trust/trustusecases.md):**
+**Links to [trustusecases.md](https://github.com/w3c-cg/aikr-trust/blob/main/trust/trustusecases.md):**
 
 - UC-01 (action exceeds authority) tests criterion 1.
 - UC-02 (revocation with cached evidence) tests criterion 7. The report recommends fail-closed revocation checks with a freshness verdict.
@@ -140,7 +140,7 @@ Gaps listed for future work, in the order the report gives: a standard policy an
 
 ## Mapping to the AIKR trust work
 
-Proposed for discussion. The AIKR side is taken from the draft report on the knowledge representation of trust ([kroftrust.html](https://w3c-cg.github.io/aikr/trust/kroftrust.html)), the W3C AI KR Trust Record, the explorer and trustusecases.md. Status: **aligned** (both cover it), **AIKR adds** (AIKR covers ground the DIF report does not score), **gap** (the DIF report raises it, the AIKR trust work does not yet treat it).
+Proposed for discussion. The AIKR side is taken from the draft report on the knowledge representation of trust ([kroftrust.html](https://w3c-cg.github.io/aikr-trust/trust/kroftrust.html)), the W3C AI KR Trust Record, the explorer and trustusecases.md. Status: **aligned** (both cover it), **AIKR adds** (AIKR covers ground the DIF report does not score), **gap** (the DIF report raises it, the AIKR trust work does not yet treat it).
 
 ### DIF criteria
 

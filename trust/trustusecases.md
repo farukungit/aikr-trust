@@ -2,7 +2,7 @@
 
 Status: tentative draft for discussion by the Trust KR task force. Not a CG Report, and no consensus is implied. New use cases are invited: see [How to contribute](#how-to-contribute).
 
-Purpose: one shared scenario, evaluated against each agent trust protocol, so readers can see what each protocol checks, what evidence it records, and what it leaves to the application. Every scenario uses the same template, so results can be compared side by side and linked to the coverage matrix in the [Agent Trust Protocols and Specifications Explorer](https://w3c-cg.github.io/aikr/trust/trustinitiativeexplorer.html) and the field groups of the [AI Agent Trust Record](https://w3c-cg.github.io/aikr/trust/AI_Agent_Trust_Record.html).
+Purpose: one shared scenario, evaluated against each agent trust protocol, so readers can see what each protocol checks, what evidence it records, and what it leaves to the application. Every scenario uses the same template, so results can be compared side by side and linked to the coverage matrix in the [Agent Trust Protocols and Specifications Explorer](https://w3c-cg.github.io/aikr-trust/trust/trustinitiativeexplorer.html) and the field groups of the [AI Agent Trust Record](https://w3c-cg.github.io/aikr-trust/trust/AI_Agent_Trust_Record.html).
 
 Sources: the scenarios come from use cases proposed on the public-aikr and public-agent-identity lists by Larry Lewis (ATP CG chair) and from the ARIA CG discussion led by Adolfo Grego Micha (ARIA CG chair). The source of each scenario is given under it. The pre-filled protocol cells repeat only what the protocol's own authors stated in those posts. They have not been checked against the specifications and should be confirmed or corrected by the protocol owners.
 
@@ -58,7 +58,7 @@ Source: Larry Lewis, 11 Nov 2026 (as above).
 
 ## UC-03 Unknown issuer, substituted key or unavailable status
 
-Source: Larry Lewis, 11 Nov 2026 (as above). Related questions on the issuer-key discovery path are in [DNS_and_DIDTrustforAgents.md](https://github.com/w3c-cg/aikr/blob/main/trust/DNS_and_DIDTrustforAgents.md).
+Source: Larry Lewis, 11 Nov 2026 (as above). Related questions on the issuer-key discovery path are in [DNS_and_DIDTrustforAgents.md](https://github.com/w3c-cg/aikr-trust/blob/main/trust/DNS_and_DIDTrustforAgents.md).
 
 - **Scenario**: the verifier meets an issuer it does not know, a key that has been substituted, or a status service that does not respond.
 - **Expected decision**: refuse, and record which of the three conditions applied. A correct signature under the wrong key is not a pass.

@@ -1,6 +1,6 @@
 # Root KSK rollover, W3C trust groups and AI KR
 
-*Part of the AI KR CG trust work. Main document: [The Knowledge Representation of the Trust Layer](kroftrust.md). Trust record visualiser: [AI Agent Trust Record](https://w3c-cg.github.io/aikr/trust/AI_Agent_Trust_Record.html).*
+*Part of the AI KR CG trust work. Main document: [The Knowledge Representation of the Trust Layer](kroftrust.md). Trust record visualiser: [AI Agent Trust Record](https://w3c-cg.github.io/aikr-trust/trust/AI_Agent_Trust_Record.html).*
 
 ## Rollover on 11 October
 

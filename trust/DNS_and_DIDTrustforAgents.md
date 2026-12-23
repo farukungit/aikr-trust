@@ -1,6 +1,6 @@
 # DNS and DID Trust for Agents
 
-*Part of the AI KR CG trust work. Main document: [The Knowledge Representation of the Trust Layer](kroftrust.md). Trust record visualiser: [AI Agent Trust Record](https://w3c-cg.github.io/aikr/trust/AI_Agent_Trust_Record.html).*
+*Part of the AI KR CG trust work. Main document: [The Knowledge Representation of the Trust Layer](kroftrust.md). Trust record visualiser: [AI Agent Trust Record](https://w3c-cg.github.io/aikr-trust/trust/AI_Agent_Trust_Record.html).*
 
 Oct 31, 2026 · Draft for comment to be incorporated in the AI KR CG report
 
@@ -12,13 +12,13 @@ The split is less clean than it looks. The DID methods now used for agents (did:
 
 ## Trust anchored in DNS
 
-An agent is trusted because it speaks for a domain name. The chain runs from the domain up through its registry to the DNS root, whose key-signing key (KSK) anchors DNSSEC. The root switched to a new key, KSK-2024, in October; a resolver that does not trust the new key fails to validate anything under it ([AIKR note on the KSK rollover](https://github.com/w3c-cg/aikr/blob/main/trust/ksk.md)).
+An agent is trusted because it speaks for a domain name. The chain runs from the domain up through its registry to the DNS root, whose key-signing key (KSK) anchors DNSSEC. The root switched to a new key, KSK-2024, in October; a resolver that does not trust the new key fails to validate anything under it ([AIKR note on the KSK rollover](https://github.com/w3c-cg/aikr-trust/blob/main/trust/ksk.md)).
 
-Most agent schemes bind identity to a domain, but few verify that binding with authenticated DNS. A2A agent cards and Web Bot Auth key directories are fetched from well-known paths over HTTPS, so their assurance comes from the WebPKI. Drafts that put agent data into DNS records themselves (ANS, DNS-AID, a shared `_ag` SVCB profile) are pre-1.0, and DNSSEC validation reaches roughly a third of users ([AIKR technical note on DNS anchoring](https://w3c-cg.github.io/aikr/trust/dns-dependency-agent-identity-note.html)).
+Most agent schemes bind identity to a domain, but few verify that binding with authenticated DNS. A2A agent cards and Web Bot Auth key directories are fetched from well-known paths over HTTPS, so their assurance comes from the WebPKI. Drafts that put agent data into DNS records themselves (ANS, DNS-AID, a shared `_ag` SVCB profile) are pre-1.0, and DNSSEC validation reaches roughly a third of users ([AIKR technical note on DNS anchoring](https://w3c-cg.github.io/aikr-trust/trust/dns-dependency-agent-identity-note.html)).
 
 The root of trust is clear and global. The cost is that registrars, registries and certificate authorities can revoke an agent's identity through domain suspension, transfer or lapse, with no relation to the agent's conduct.
 
-For a plain-language account of DNSSEC and DANE as they apply to one agent registry, see the [ARIA explainer](https://github.com/w3c-cg/aikr/blob/main/trust/ariaexplainer.md).
+For a plain-language account of DNSSEC and DANE as they apply to one agent registry, see the [ARIA explainer](https://github.com/w3c-cg/aikr-trust/blob/main/trust/ariaexplainer.md).
 
 ## Trust anchored in DIDs
 
@@ -28,7 +28,7 @@ The [Agent Trust Protocol specs](https://w3c-cg.github.io/atp/specs/) from Larry
 
 Resolution is inherited unchanged from did:wba: the `did.json` document is fetched from the domain named in the identifier. The specs state the lineage did:web, then did:wba, then did:atp. They do not mention DNS, DNSSEC or how that web retrieval is secured. Update and deactivation of the identifier follow did:wba. Revocation of trust credentials is specified: the atp-trust draft profiles `credentialStatus` on BitstringStatusList, with revocation and suspension entries (w3c-cg/atp@4c2c371).
 
-The AIKR [vocabulary crosswalk](https://w3c-cg.github.io/aikr/trust/Crosswalk.html) found that the Agent Identity Registry Protocol CG and the ATP CG both define DID-anchored trust negotiation, with no visible coordination between them as of July.
+The AIKR [vocabulary crosswalk](https://w3c-cg.github.io/aikr-trust/trust/Crosswalk.html) found that the Agent Identity Registry Protocol CG and the ATP CG both define DID-anchored trust negotiation, with no visible coordination between them as of July.
 
 ## Where they differ
 
@@ -67,14 +67,14 @@ No bridge yet covers did:wba or did:atp. Because both resolve from a domain, the
 - [Agent Trust Protocol specs](https://w3c-cg.github.io/atp/specs/) and [did:atp](https://w3c-cg.github.io/atp/specs/did-atp/), ATP CG drafts
 - [High Assurance DIDs with DNS](https://www.ietf.org/archive/id/draft-carter-high-assurance-dids-with-dns-05.html), revision 05 text; [datatracker status](https://datatracker.ietf.org/doc/draft-carter-high-assurance-dids-with-dns/)
 - [Kaveh Ranjbar, DANE-EE profile proposal](https://lists.w3.org/Archives/Public/public-credentials/2026Jul/0041.html), W3C Credentials CG
-- [Root KSK rollover, W3C trust groups and AI KR](https://github.com/w3c-cg/aikr/blob/main/trust/ksk.md), AIKR CG
-- [What the agentic web actually rests on](https://w3c-cg.github.io/aikr/trust/dns-dependency-agent-identity-note.html), ESL technical note for the AIKR CG
-- [The Knowledge Representation of the Trust Layer](https://github.com/w3c-cg/aikr/blob/main/trust/kroftrust.md), AIKR CG draft note
+- [Root KSK rollover, W3C trust groups and AI KR](https://github.com/w3c-cg/aikr-trust/blob/main/trust/ksk.md), AIKR CG
+- [What the agentic web actually rests on](https://w3c-cg.github.io/aikr-trust/trust/dns-dependency-agent-identity-note.html), ESL technical note for the AIKR CG
+- [The Knowledge Representation of the Trust Layer](https://github.com/w3c-cg/aikr-trust/blob/main/trust/kroftrust.md), AIKR CG draft note
 - [W3C Decentralized Identifiers v1.0](https://www.w3.org/TR/2021/WD-did-core-20210305/)
 
 Further material in the AIKR CG trust folder:
 
-- [Knowledge representation for trust: vocabulary, use cases and working draft](https://w3c-cg.github.io/aikr/trust/trust-layer-thread-summary.html), with a glossary group on trust anchors and DNS
-- [Key and evidence states](https://w3c-cg.github.io/aikr/trust/key-evidence-states.html), test cases for keys that age, rotate, are revoked or cannot be looked up
-- [Agent Trust & Identity: Vocabulary Crosswalk Across W3C Community Groups](https://w3c-cg.github.io/aikr/trust/Crosswalk.html)
-- [Agent identity and authorization explainer](https://github.com/w3c-cg/aikr/blob/main/trust/ariaexplainer.md) (ARIA)
+- [Knowledge representation for trust: vocabulary, use cases and working draft](https://w3c-cg.github.io/aikr-trust/trust/trust-layer-thread-summary.html), with a glossary group on trust anchors and DNS
+- [Key and evidence states](https://w3c-cg.github.io/aikr-trust/trust/key-evidence-states.html), test cases for keys that age, rotate, are revoked or cannot be looked up
+- [Agent Trust & Identity: Vocabulary Crosswalk Across W3C Community Groups](https://w3c-cg.github.io/aikr-trust/trust/Crosswalk.html)
+- [Agent identity and authorization explainer](https://github.com/w3c-cg/aikr-trust/blob/main/trust/ariaexplainer.md) (ARIA)

@@ -3,7 +3,7 @@
 *Draft mission statement, proposed to the W3C AI Knowledge Representation Community Group in November 2026. Proposed start date effective asap.
 To be discussed and agreed by CG participants on public-aikr.*
 
-*Part of the AI KR CG trust work. Main document: [The Knowledge Representation of the Trust Layer](kroftrust.md). Trust record visualiser: [W3C AI KR Trust Record](https://w3c-cg.github.io/aikr/trust/AI_Agent_Trust_Record.html). Case library: [trustusecases.md](trustusecases.md). Mapping to the DIF delegated authority work: [DIFdelegateauth.md](DIFdelegateauth.md).*
+*Part of the AI KR CG trust work. Main document: [The Knowledge Representation of the Trust Layer](kroftrust.md). Trust record visualiser: [W3C AI KR Trust Record](https://w3c-cg.github.io/aikr-trust/trust/AI_Agent_Trust_Record.html). Case library: [trustusecases.md](trustusecases.md). Mapping to the DIF delegated authority work: [DIFdelegateauth.md](DIFdelegateauth.md).*
 
 ## Mission
 
@@ -15,7 +15,7 @@ Produce a human-readable representation of the dimensions of trust in AI systems
 - Cover each kind of system in scope: AI in general, machine learning models, large language models and AI agents. Most of the material in this folder was written for agents; mark which dimensions carry over to the other kinds of system and add the ones they need.
 - Present each dimension in plain language, readable without a technical background, and trace it to the machine-readable terms in KRT.
 - Connect and align with other W3C Community Groups and organisations working on AI, machine learning, large language models, agents, identity, protocols and trust, to harmonise schemas.
-- Feed the result into the Community Group report on the trust layer ([draft](https://w3c-cg.github.io/aikr/trust/kroftrust.html)).
+- Feed the result into the Community Group report on the trust layer ([draft](https://w3c-cg.github.io/aikr-trust/trust/kroftrust.html)).
 
 ## Process
 
@@ -76,7 +76,7 @@ Mapping of the DIF work to the AI KR trust work: [DIFdelegateauth.md](DIFdelegat
 
 Open items passed to the task force when it starts work.
 
-- **ATP demonstration package ([issue #29](https://github.com/w3c-cg/aikr/issues/29)).** A 22-scenario assessment harness for the trust record, published for independent rerun. All 22 scenarios passed when run by the contributor. List it in the Implementation reports table of the [visualiser specification](https://w3c-cg.github.io/aikr/trust/trustvisualiser.html), with status "Run by the contributor", and change the status to "Independently rerun" once someone else reruns it.
+- **ATP demonstration package ([issue #29](https://github.com/w3c-cg/aikr/issues/29)).** A 22-scenario assessment harness for the trust record, published for independent rerun. All 22 scenarios passed when run by the contributor. List it in the Implementation reports table of the [visualiser specification](https://w3c-cg.github.io/aikr-trust/trust/trustvisualiser.html), with status "Run by the contributor", and change the status to "Independently rerun" once someone else reruns it.
 - **Key and evidence states ([PR #25](https://github.com/w3c-cg/aikr/pull/25)).** The contributor reports that all eleven cases and eleven mutation controls match `expected.json`. Consider citing the result in the report and inviting runs in other languages.
 - **Contributor names.** Confirm whether the GitHub account bigblackcoder (issues #27 and #29) belongs to Larry Lewis, and if so merge the two entries in the co-lead table and in the report.
 - **Corrections to the technical note.** Annex B on did:moltrust resolution ([issue #9](https://github.com/w3c-cg/aikr/issues/9)); source pool numbers 17 to 19 used twice.

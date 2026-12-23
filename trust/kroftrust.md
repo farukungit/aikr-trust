@@ -9,7 +9,7 @@ FEEDBACK BY OPENING AN ISSUE HERE AND PINGING THE AI KR CG Mailing list
 
 *W3C AI Knowledge Representation Community Group*
 
-Related documents in the trust folder, including the [AI Agent Trust Record visualiser](https://w3c-cg.github.io/aikr/trust/AI_Agent_Trust_Record.html), are listed at the [end of this note](#related-documents-in-this-folder).
+Related documents in the trust folder, including the [AI Agent Trust Record visualiser](https://w3c-cg.github.io/aikr-trust/trust/AI_Agent_Trust_Record.html), are listed at the [end of this note](#related-documents-in-this-folder).
 
 ## Scope
 
@@ -23,7 +23,7 @@ This report examines how the agentic trust layer is represented across the group
 
 ## Status of this document
 
-This is a draft Community Group Report, proposed to the AI KR Community Group for publication as a Draft Community Group Report. It is published to record the work done so far on the trust layer in the Community Group and the opening of the [Trust KR Task Force](https://github.com/w3c-cg/aikr/blob/main/trust/trust-kr-taskforce.md). It is built from the technical note [trust/kroftrust.md](https://github.com/w3c-cg/aikr/blob/main/trust/kroftrust.md). The open consultation on that note began in August 2026 and closes on 1 December 2026.
+This is a draft Community Group Report, proposed to the AI KR Community Group for publication as a Draft Community Group Report. It is published to record the work done so far on the trust layer in the Community Group and the opening of the [Trust KR Task Force](https://github.com/w3c-cg/aikr-trust/blob/main/trust/trust-kr-taskforce.md). It is built from the technical note [trust/kroftrust.md](https://github.com/w3c-cg/aikr-trust/blob/main/trust/kroftrust.md). The open consultation on that note began in August 2026 and closes on 1 December 2026.
 
 Feedback is welcome as [issues on the GitHub repository](https://github.com/w3c-cg/aikr/issues), with a note to <public-aikr@w3.org>. Contributions are made by pull request against the `trust/` folder, or by posting to the list.
 
@@ -240,15 +240,15 @@ The artifact that would carry the disclosure may already exist. DIF's machine-re
 
 ## Trust KR work in the Community Group
 
-The technical note started a wider body of work in the [`trust/` folder](https://github.com/w3c-cg/aikr/tree/main/trust) of the group's repository. This section covers all of it: models, test material, notes on trust anchors, vocabulary aids and the trust record. Each document is kept as a separate file so it can be revised on its own schedule, and each links back to the technical note.
+The technical note started a wider body of work in the [`trust/` folder](https://github.com/w3c-cg/aikr-trust/tree/main/trust) of the group's repository. This section covers all of it: models, test material, notes on trust anchors, vocabulary aids and the trust record. Each document is kept as a separate file so it can be revised on its own schedule, and each links back to the technical note.
 
 <div id="trust-record" class="section">
 
 ### Trust record and visualiser
 
-The [AI Agent Trust Record](https://w3c-cg.github.io/aikr/trust/AI_Agent_Trust_Record.html) is a working visualiser that keeps one record per agent: who it is, where it acts, what it may do, who wrote it, who runs it, who authorised it, and who owns and funds it. Agent type is described with the dimensions of the Agentic AI Ontology (AIAO). Visitors can read the model, write a record and add it to a register. A Key publisher field in the Interface group records who publishes the key set a verifier trusts: the agent's own origin, or an issuer or network the verifier has chosen. It appears in the record card, the register and the exports. The visualiser can be used with a keyboard and a screen reader: it has a skip link, labelled form fields and buttons, a text description of the diagram, announced status messages, and options for larger text and high contrast.
+The [AI Agent Trust Record](https://w3c-cg.github.io/aikr-trust/trust/AI_Agent_Trust_Record.html) is a working visualiser that keeps one record per agent: who it is, where it acts, what it may do, who wrote it, who runs it, who authorised it, and who owns and funds it. Agent type is described with the dimensions of the Agentic AI Ontology (AIAO). Visitors can read the model, write a record and add it to a register. A Key publisher field in the Interface group records who publishes the key set a verifier trusts: the agent's own origin, or an issuer or network the verifier has chosen. It appears in the record card, the register and the exports. The visualiser can be used with a keyboard and a screen reader: it has a skip link, labelled form fields and buttons, a text description of the diagram, announced status messages, and options for larger text and high contrast.
 
-The draft specification [Agent Trust Record Visualisation](https://w3c-cg.github.io/aikr/trust/trustvisualiser.html) sets out how a trust record is displayed, written and exported, with record terms aligned to [KRT](https://w3c-cg.github.io/aikr/trust/krt.html). Its data model now lists Key publisher as a proposed field, following Francesco Marinoni Moretto's rows on the agent identity mechanisms of commerce protocols (issue \#28). Verification of the claims in a record is left to KRT and to this report. The specification requires a conforming visualiser to be usable with a keyboard and a screen reader, and recommends WCAG 2.1 level AA. Comments on the model carry `[trustvisualiser]` in the subject, and implementation reports carry `[trustvisualiser-impl]`.
+The draft specification [Agent Trust Record Visualisation](https://w3c-cg.github.io/aikr-trust/trust/trustvisualiser.html) sets out how a trust record is displayed, written and exported, with record terms aligned to [KRT](https://w3c-cg.github.io/aikr-trust/trust/krt.html). Its data model now lists Key publisher as a proposed field, following Francesco Marinoni Moretto's rows on the agent identity mechanisms of commerce protocols (issue \#28). Verification of the claims in a record is left to KRT and to this report. The specification requires a conforming visualiser to be usable with a keyboard and a screen reader, and recommends WCAG 2.1 level AA. Comments on the model carry `[trustvisualiser]` in the subject, and implementation reports carry `[trustvisualiser-impl]`.
 
 > **[Issue \#28](https://github.com/w3c-cg/aikr/issues/28):** Proposes a column for who publishes the key set the verifier trusts, with rows for the agent identity mechanisms that commerce protocols specify.
 
@@ -260,7 +260,7 @@ The draft specification [Agent Trust Record Visualisation](https://w3c-cg.github
 
 ### KR for Trust ontology (KRT)
 
-The [KRT skeleton v0.1](https://w3c-cg.github.io/aikr/trust/krt.html) records a trust decision: a relying party's judgement about one proposition, for one action, at one time. A record names who presented a claim and through which channel, on whose authority, with what evidence, for an action of what reversibility, enforced where, with an outcome of yes, no or unknown and a stated policy for unknown. A relying party, an auditor or a regulator can then see which part of a decision rested on something nobody checked. The skeleton was derived from case work on documented incidents involving AI agents, read against the contributions to the trust thread. It comes with SHACL shapes and a worked example (`krt.ttl`, `krt-shapes.ttl`, `krt-example.ttl`). The typed attributes `stalenessBound` and `integrityMode` were added after Ankur Chrungoo's proposal in issue \#8.
+The [KRT skeleton v0.1](https://w3c-cg.github.io/aikr-trust/trust/krt.html) records a trust decision: a relying party's judgement about one proposition, for one action, at one time. A record names who presented a claim and through which channel, on whose authority, with what evidence, for an action of what reversibility, enforced where, with an outcome of yes, no or unknown and a stated policy for unknown. A relying party, an auditor or a regulator can then see which part of a decision rested on something nobody checked. The skeleton was derived from case work on documented incidents involving AI agents, read against the contributions to the trust thread. It comes with SHACL shapes and a worked example (`krt.ttl`, `krt-shapes.ttl`, `krt-example.ttl`). The typed attributes `stalenessBound` and `integrityMode` were added after Ankur Chrungoo's proposal in issue \#8.
 
 > **[Issue \#19](https://github.com/w3c-cg/aikr/issues/19):** Range of krt:issuingPrincipal and krt:controllingPrincipal, glossary synonyms against EU AI Act definitions, and who answers for an action in an accountability record.
 
@@ -272,7 +272,7 @@ A pull request from Andreas Ehstand ([\#15](https://github.com/w3c-cg/aikr/pull/
 
 ### Comparison semantics
 
-The [full text](https://github.com/w3c-cg/aikr/blob/main/trust/comparison-semantics.md) behind §4.1, contributed by Amey Parle, covers the attestation analysis, the conformance vectors and the boundary between what was declared and what was executed.
+The [full text](https://github.com/w3c-cg/aikr-trust/blob/main/trust/comparison-semantics.md) behind §4.1, contributed by Amey Parle, covers the attestation analysis, the conformance vectors and the boundary between what was declared and what was executed.
 
 </div>
 
@@ -280,7 +280,7 @@ The [full text](https://github.com/w3c-cg/aikr/blob/main/trust/comparison-semant
 
 ### Key and evidence states
 
-Kenne Ives contributed [a runnable test set](https://github.com/w3c-cg/aikr/tree/main/trust/key-evidence-states-v0) for the key and evidence states proposed by Nicholas Templeman on public-aikr: an old key inside and outside its validity interval, a stale lookup, a successor key without lineage, a revoked key, an unavailable source and related states. Results are three-valued (pass, fail, could-not-determine), and a check that could not be completed is never counted as pass or fail. After review by Michael Blake, whether the source publishes all lineage became a policy setting, so case C05 reads fail with that assumption and case C11 reads could-not-determine without it. An [illustrated guide](https://w3c-cg.github.io/aikr/trust/key-evidence-states.html) explains the cases for readers new to the topic.
+Kenne Ives contributed [a runnable test set](https://github.com/w3c-cg/aikr-trust/tree/main/trust/key-evidence-states-v0) for the key and evidence states proposed by Nicholas Templeman on public-aikr: an old key inside and outside its validity interval, a stale lookup, a successor key without lineage, a revoked key, an unavailable source and related states. Results are three-valued (pass, fail, could-not-determine), and a check that could not be completed is never counted as pass or fail. After review by Michael Blake, whether the source publishes all lineage became a policy setting, so case C05 reads fail with that assumption and case C11 reads could-not-determine without it. An [illustrated guide](https://w3c-cg.github.io/aikr-trust/trust/key-evidence-states.html) explains the cases for readers new to the topic.
 
 </div>
 
@@ -288,7 +288,7 @@ Kenne Ives contributed [a runnable test set](https://github.com/w3c-cg/aikr/tree
 
 ### Authority continuity
 
-Nicola Gallo contributed [a formal model](https://github.com/w3c-cg/aikr/blob/main/trust/authority-continuity-cases.md) for the scope variant of C9, in which each step in a chain of agents may carry the same authority as the step before or less, and any widening needs its own explicit authorisation. It proposes four cases for group D: two mandates combined into one unauthorised effect, a successor that does not exist when the step is emitted, authority that depends on a future fact (open), and authority mixing across concurrent executions. The contributor states his interest as editor of the PIC specifications. The group recorded the contribution as proposed; it has not adopted PIC, and case numbers are still to be assigned.
+Nicola Gallo contributed [a formal model](https://github.com/w3c-cg/aikr-trust/blob/main/trust/authority-continuity-cases.md) for the scope variant of C9, in which each step in a chain of agents may carry the same authority as the step before or less, and any widening needs its own explicit authorisation. It proposes four cases for group D: two mandates combined into one unauthorised effect, a successor that does not exist when the step is emitted, authority that depends on a future fact (open), and authority mixing across concurrent executions. The contributor states his interest as editor of the PIC specifications. The group recorded the contribution as proposed; it has not adopted PIC, and case numbers are still to be assigned.
 
 </div>
 
@@ -296,15 +296,15 @@ Nicola Gallo contributed [a formal model](https://github.com/w3c-cg/aikr/blob/ma
 
 ### Trust anchors: DNS and DIDs
 
-[DNS and DID trust for agents](https://github.com/w3c-cg/aikr/blob/main/trust/DNS_and_DIDTrustforAgents.md) follows the two lines of agent trust work. DNS-anchored trust starts from the DNS root key and the registries below it; DID-anchored trust starts from keys the agent's controller holds and publishes in a DID document. The DID methods now used for agents fetch their documents over HTTPS from a domain, so they already depend on DNS and the WebPKI, usually without DNSSEC. The note closes with questions for comment.
+[DNS and DID trust for agents](https://github.com/w3c-cg/aikr-trust/blob/main/trust/DNS_and_DIDTrustforAgents.md) follows the two lines of agent trust work. DNS-anchored trust starts from the DNS root key and the registries below it; DID-anchored trust starts from keys the agent's controller holds and publishes in a DID document. The DID methods now used for agents fetch their documents over HTTPS from a domain, so they already depend on DNS and the WebPKI, usually without DNSSEC. The note closes with questions for comment.
 
 > **[Issue \#26](https://github.com/w3c-cg/aikr/issues/26):** Two source fixes, and a proposed record for checks of a key-to-domain binding.
 
 > **[Issue \#27](https://github.com/w3c-cg/aikr/issues/27):** Asks to compare DNS and DID functions separately, trace ATP's inherited dependencies and separate lifecycle mechanisms.
 
-[Root KSK rollover, W3C trust groups and AI KR](https://github.com/w3c-cg/aikr/blob/main/trust/ksk.md) records the change of the DNS root key-signing key in October 2026, the related discussion in the Credentials Community Group on rooting DIDs in DNSSEC, and what the rollover means for AI KR and for the open and agentic web, with a section on TPAC 2026.
+[Root KSK rollover, W3C trust groups and AI KR](https://github.com/w3c-cg/aikr-trust/blob/main/trust/ksk.md) records the change of the DNS root key-signing key in October 2026, the related discussion in the Credentials Community Group on rooting DIDs in DNSSEC, and what the rollover means for AI KR and for the open and agentic web, with a section on TPAC 2026.
 
-[What the agentic web actually rests on](https://w3c-cg.github.io/aikr/trust/dns-dependency-agent-identity-note.html) compares DNS anchoring as claimed with DNS anchoring as deployed. Open agent identity schemes bind an agent to a domain name, and almost none verify control of that name through authenticated DNS. The note records findings from the ARIA public verification surface and sets them against the wider set of DNS-anchored proposals.
+[What the agentic web actually rests on](https://w3c-cg.github.io/aikr-trust/trust/dns-dependency-agent-identity-note.html) compares DNS anchoring as claimed with DNS anchoring as deployed. Open agent identity schemes bind an agent to a domain name, and almost none verify control of that name through authenticated DNS. The note records findings from the ARIA public verification surface and sets them against the wider set of DNS-anchored proposals.
 
 </div>
 
@@ -312,13 +312,13 @@ Nicola Gallo contributed [a formal model](https://github.com/w3c-cg/aikr/blob/ma
 
 ### Vocabulary and orientation
 
-[Knowledge representation for trust: vocabulary, use cases and working draft](https://w3c-cg.github.io/aikr/trust/trust-layer-thread-summary.html) holds the shared glossary, a catalogue of use cases drawn from agent incidents, a trace and coverage view, and the state of the trust thread with its work plan. Each use case card records what went wrong in trust terms, the proposed fix, who proposed it and what remains.
+[Knowledge representation for trust: vocabulary, use cases and working draft](https://w3c-cg.github.io/aikr-trust/trust/trust-layer-thread-summary.html) holds the shared glossary, a catalogue of use cases drawn from agent incidents, a trace and coverage view, and the state of the trust thread with its work plan. Each use case card records what went wrong in trust terms, the proposed fix, who proposed it and what remains.
 
-[Agent trust and identity: vocabulary crosswalk across W3C Community Groups](https://w3c-cg.github.io/aikr/trust/Crosswalk.html) compares the terminology of the groups working on agent identity, trust and interoperability, the standards each reuses, and where their scopes overlap or leave gaps.
+[Agent trust and identity: vocabulary crosswalk across W3C Community Groups](https://w3c-cg.github.io/aikr-trust/trust/Crosswalk.html) compares the terminology of the groups working on agent identity, trust and interoperability, the standards each reuses, and where their scopes overlap or leave gaps.
 
-The [Agent Protocol Primer](https://w3c-cg.github.io/aikr/trust/Agent_Protocol_Primer.html) is a newcomer's guide to the vocabulary on the list of the AI Agent Protocol Community Group, with every definition drawn from list messages or the specifications they cite.
+The [Agent Protocol Primer](https://w3c-cg.github.io/aikr-trust/trust/Agent_Protocol_Primer.html) is a newcomer's guide to the vocabulary on the list of the AI Agent Protocol Community Group, with every definition drawn from list messages or the specifications they cite.
 
-The [ARIA terminology disambiguation](https://w3c-cg.github.io/aikr/trust/aria.html) note separates WAI-ARIA from the unrelated Agent Registry for Identity and Authorization protocol, so the two are not conflated in indexing and search. A [plain-language explainer](https://github.com/w3c-cg/aikr/blob/main/trust/ariaexplainer.md) introduces agent identity and authorization for readers without a security background.
+The [ARIA terminology disambiguation](https://w3c-cg.github.io/aikr-trust/trust/aria.html) note separates WAI-ARIA from the unrelated Agent Registry for Identity and Authorization protocol, so the two are not conflated in indexing and search. A [plain-language explainer](https://github.com/w3c-cg/aikr-trust/blob/main/trust/ariaexplainer.md) introduces agent identity and authorization for readers without a security background.
 
 </div>
 
@@ -326,7 +326,7 @@ The [ARIA terminology disambiguation](https://w3c-cg.github.io/aikr/trust/aria.h
 
 ### Pointers to other groups
 
-Evgenii Arsentev contributed a [pointer](https://github.com/w3c-cg/aikr/blob/main/trust/agent-conformance-reporting-v0.1.md) to version 0.1 of the reporting format of the W3C Agent Conformance and Benchmarking Community Group. No text is copied; the copy in that group's list archive is the reference version. Its section 12 links the comparison semantics text.
+Evgenii Arsentev contributed a [pointer](https://github.com/w3c-cg/aikr-trust/blob/main/trust/agent-conformance-reporting-v0.1.md) to version 0.1 of the reporting format of the W3C Agent Conformance and Benchmarking Community Group. No text is copied; the copy in that group's list archive is the reference version. Its section 12 links the comparison semantics text.
 
 </div>
 
@@ -358,7 +358,7 @@ Responses to the technical note and comments on the companion documents have bee
 
 ## Trust KR task force (proposed)
 
-A task force is proposed to take this work forward. Its mission is to produce a human-readable representation of the dimensions of trust in AI systems, covering AI in general, machine learning models, large language models and AI agents, so that a person relying on such a system, an auditor or a regulator can see what a trust judgement rests on and which parts of it nobody has checked. Each dimension is to be described in plain language and traced to the machine-readable terms in [KRT](https://w3c-cg.github.io/aikr/trust/krt.html). The task force will also connect and align with other W3C Community Groups and organisations working on trust in AI, machine learning, large language models and agents, to harmonise trust schemas. Everyone who has contributed to the trust work is invited to co-lead a work item. The task force reports to the Community Group about once a quarter. The [draft mission statement](https://github.com/w3c-cg/aikr/blob/main/trust/trust-kr-taskforce.md) lists the process and the invited co-leads.
+A task force is proposed to take this work forward. Its mission is to produce a human-readable representation of the dimensions of trust in AI systems, covering AI in general, machine learning models, large language models and AI agents, so that a person relying on such a system, an auditor or a regulator can see what a trust judgement rests on and which parts of it nobody has checked. Each dimension is to be described in plain language and traced to the machine-readable terms in [KRT](https://w3c-cg.github.io/aikr-trust/trust/krt.html). The task force will also connect and align with other W3C Community Groups and organisations working on trust in AI, machine learning, large language models and agents, to harmonise trust schemas. Everyone who has contributed to the trust work is invited to co-lead a work item. The task force reports to the Community Group about once a quarter. The [draft mission statement](https://github.com/w3c-cg/aikr-trust/blob/main/trust/trust-kr-taskforce.md) lists the process and the invited co-leads.
 
 </div>
 
@@ -526,31 +526,31 @@ The editor thanks everyone who has contributed text, test material, review and d
 All documents below belong to the AI KR CG trust work and point back to this note.
 
 **Draft Community Group Report**
-- [Knowledge Representation of the Trust Layer](https://w3c-cg.github.io/aikr/trust/kroftrust.html): this note with all the trust work below, consultation responses and open issues, in ReSpec ([source](kroftrust.html))
+- [Knowledge Representation of the Trust Layer](https://w3c-cg.github.io/aikr-trust/trust/kroftrust.html): this note with all the trust work below, consultation responses and open issues, in ReSpec ([source](kroftrust.html))
 
 **Trust KR task force**
 - [Trust KR Task Force](trust-kr-taskforce.md): draft mission statement and invited co-leads
 
 **Trust record**
-- [AI Agent Trust Record](https://w3c-cg.github.io/aikr/trust/AI_Agent_Trust_Record.html): the trust record visualiser, one record per agent ([source](AI_Agent_Trust_Record.html))
-- [Agent Trust Record Visualisation](https://w3c-cg.github.io/aikr/trust/trustvisualiser.html): draft specification for how a trust record is displayed, written and exported ([source](trustvisualiser.html))
+- [AI Agent Trust Record](https://w3c-cg.github.io/aikr-trust/trust/AI_Agent_Trust_Record.html): the trust record visualiser, one record per agent ([source](AI_Agent_Trust_Record.html))
+- [Agent Trust Record Visualisation](https://w3c-cg.github.io/aikr-trust/trust/trustvisualiser.html): draft specification for how a trust record is displayed, written and exported ([source](trustvisualiser.html))
 
 **Models and test material**
-- [KR for Trust ontology (KRT), skeleton v0.1](https://w3c-cg.github.io/aikr/trust/krt.html): classes, properties and validation rules for recording trust decisions ([krt.ttl](krt.ttl), [krt-shapes.ttl](krt-shapes.ttl), [krt-example.ttl](krt-example.ttl))
+- [KR for Trust ontology (KRT), skeleton v0.1](https://w3c-cg.github.io/aikr-trust/trust/krt.html): classes, properties and validation rules for recording trust decisions ([krt.ttl](krt.ttl), [krt-shapes.ttl](krt-shapes.ttl), [krt-example.ttl](krt-example.ttl))
 - [Comparison semantics](comparison-semantics.md): full text of §4.1
-- [Key and evidence states, expected results v0](key-evidence-states-v0/README.md): runnable test cases with three-valued results, and an [illustrated guide](https://w3c-cg.github.io/aikr/trust/key-evidence-states.html)
+- [Key and evidence states, expected results v0](key-evidence-states-v0/README.md): runnable test cases with three-valued results, and an [illustrated guide](https://w3c-cg.github.io/aikr-trust/trust/key-evidence-states.html)
 - [Authority continuity: a formal model and proposed cases](authority-continuity-cases.md): contribution to group D
 
 **Trust anchors and identity**
 - [DNS and DID trust for agents](DNS_and_DIDTrustforAgents.md): the two lines of agent trust work and where they depend on each other
 - [Root KSK rollover, W3C trust groups and AI KR](ksk.md)
-- [What the agentic web actually rests on](https://w3c-cg.github.io/aikr/trust/dns-dependency-agent-identity-note.html): technical note on DNS anchoring and the ARIA public surface
+- [What the agentic web actually rests on](https://w3c-cg.github.io/aikr-trust/trust/dns-dependency-agent-identity-note.html): technical note on DNS anchoring and the ARIA public surface
 
 **Vocabulary and orientation**
-- [Knowledge representation for trust: vocabulary, use cases and working draft](https://w3c-cg.github.io/aikr/trust/trust-layer-thread-summary.html): glossary, use cases and the state of the trust thread
-- [Agent trust and identity: vocabulary crosswalk across W3C Community Groups](https://w3c-cg.github.io/aikr/trust/Crosswalk.html)
-- [Agent Protocol Primer](https://w3c-cg.github.io/aikr/trust/Agent_Protocol_Primer.html): newcomer's guide to the vocabulary of the AI Agent Protocol CG list
-- [ARIA terminology disambiguation](https://w3c-cg.github.io/aikr/trust/aria.html) and the [plain-language explainer on agent identity and authorization](ariaexplainer.md)
+- [Knowledge representation for trust: vocabulary, use cases and working draft](https://w3c-cg.github.io/aikr-trust/trust/trust-layer-thread-summary.html): glossary, use cases and the state of the trust thread
+- [Agent trust and identity: vocabulary crosswalk across W3C Community Groups](https://w3c-cg.github.io/aikr-trust/trust/Crosswalk.html)
+- [Agent Protocol Primer](https://w3c-cg.github.io/aikr-trust/trust/Agent_Protocol_Primer.html): newcomer's guide to the vocabulary of the AI Agent Protocol CG list
+- [ARIA terminology disambiguation](https://w3c-cg.github.io/aikr-trust/trust/aria.html) and the [plain-language explainer on agent identity and authorization](ariaexplainer.md)
 
 **Pointers to other groups**
 - [Agent Conformance reporting format v0.1](agent-conformance-reporting-v0.1.md): link to the Agent Conformance and Benchmarking CG deliverable
