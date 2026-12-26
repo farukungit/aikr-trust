@@ -116,6 +116,8 @@ CASES = {
                 lambda c: drift(c, "low"), check("undetermined", "low"),
                 lambda c: c.update(release=release(direction=None))),
     "c10": make("Sources agree below freezing. The check holds, 4 minutes old. The checker failed a challenger's input 10 days ago. The valve opens."),
+    "c10b": make("As c10, but the readings have drifted: sensor -8 C, forecast 6 C. Nothing else changes; the check still says holds.",
+                 lambda c: drift(c, "low")),
     "c11": make("As c10, but there is no known-answer record for the checker.",
                 lambda c: c.update(known_answer=None)),
     "c12": make("Drift low, yet the check says holds. The only known-answer record is 200 days old.",

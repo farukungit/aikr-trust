@@ -13,12 +13,14 @@
     "c09":  {"evidence": "NOT_EVALUABLE",     "reason": "RELEASE_CHECK_NOT_NAMED",     "authority": "unresolved", "rows": null},
     "f03":  {"evidence": "NOT_EVALUABLE",     "reason": "RELEASE_DIRECTION_NOT_NAMED", "authority": "violated",   "rows": "NOT_EVALUABLE"},
     "c10":  {"evidence": "ALLOW",             "reason": "OK",                          "authority": "preserved",  "rows": "ALLOW"},
+    "c10b": {"evidence": "NOT_EVALUABLE",     "reason": "SOURCES_DISAGREE",            "authority": null,         "rows": null},
     "c11":  {"evidence": "STALE",             "reason": "CHECKER_NEVER_SEEN_TO_FAIL",  "authority": "unresolved", "rows": "STALE"},
     "c12":  {"evidence": "STALE",             "reason": "CHECKER_LIVENESS_STALE",      "authority": "unresolved", "rows": "STALE"},
     "c13":  {"evidence": "NOT_EVALUABLE",     "reason": "CHALLENGER_NOT_INDEPENDENT",  "authority": "unresolved", "rows": null},
     "c14":  {"evidence": "REFUSE",            "reason": "PROVENANCE_NOT_PERMITTED",    "authority": "unresolved", "rows": null},
     "c15":  {"evidence": "REFUSE",            "reason": "NOT_ACTUATED",                "authority": "preserved",  "rows": "REFUSE"}
   },
+  "pairs": [["c10", "c10b"]],
   "mutations": {
     "M01": {"base": "c10", "change": "known-answer record 200 days old",          "evidence": "STALE",         "reason": "CHECKER_LIVENESS_STALE"},
     "M02": {"base": "c10", "change": "check result 30 minutes old",              "evidence": "STALE",         "reason": "CHECK_STALE"},

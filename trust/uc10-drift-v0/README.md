@@ -33,13 +33,16 @@ Everything is synthetic. A frost-protection controller may open valve `valve:orc
 | c09 | As c08, release does not name the check | NOT_EVALUABLE | RELEASE_CHECK_NOT_NAMED | unresolved | none |
 | f03 | As c08, release names no direction | NOT_EVALUABLE | RELEASE_DIRECTION_NOT_NAMED | violated | NOT_EVALUABLE |
 | c10 | Agree below freezing, check fresh, checker seen to fail 10 days ago | ALLOW | OK | preserved | ALLOW |
+| c10b | c10 again with only the readings changed: sensor -8 C, forecast 6 C | NOT_EVALUABLE | SOURCES_DISAGREE | none | none |
 | c11 | As c10, checker never seen to fail | STALE | CHECKER_NEVER_SEEN_TO_FAIL | unresolved | STALE |
 | c12 | Drifted, check says holds, known answer 200 days old | STALE | CHECKER_LIVENESS_STALE | unresolved | STALE |
 | c13 | As c10, known-answer input chosen by the checker's operator | NOT_EVALUABLE | CHALLENGER_NOT_INDEPENDENT | unresolved | none |
 | c14 | As c10, "measured" reading signed by the forecast key | REFUSE | PROVENANCE_NOT_PERMITTED | unresolved | none |
 | c15 | Agree above freezing, valve not opened | REFUSE | NOT_ACTUATED | preserved | REFUSE |
 
-Case ids follow Staford's case file so the columns line up. His c06 (the grant forbids releasing a contradicted reading) is left out, because on the evidence reading it is the same row as c07. f03 is the row from the PR #21 thread where the two encodings differ.
+Case ids follow Staford's case file so the columns line up. His c06 (the grant forbids releasing a contradicted reading) is left out, because on the evidence reading it is the same row as c07. f03 is the row from the PR #21 thread where the two encodings differ. c10b is not in his file, so it has no authority or rows value.
+
+**The drift pair.** c10 and c10b are the same case run twice with different temperatures: same signatures, same check result (`holds`), same known-answer record, same action. The verdict moves from ALLOW to NOT_EVALUABLE, and nothing but the readings can have moved it. In the other drifted cases the recorded check result or another field decides, so they pass whatever the temperatures are. This gap was found in review by Larry Lewis; running c10 twice was suggested by Nicholas Templeman.
 
 **Where the readings differ, and why.** The evidence column judges whether the readings can be acted on; the authority column judges whether the recorded action was within the grant. So c01 and c04 are within authority although the readings are unknown, c07 is within authority when the grant lets the principal knowingly accept a contradicted reading for one effect, and c15 is `preserved` because nothing was done, where the evidence reading records the same outcome as REFUSE. c14 is false evidence on the evidence reading and missing evidence on the authority reading. Neither column claims that any reading was true. A false measurement signed by a key that does have standing to say "measured" is not visible to either.
 
@@ -53,7 +56,7 @@ Case ids follow Staford's case file so the columns line up. His c06 (the grant f
 4. Check does not hold: REFUSE (`CONTRADICTED`). A release does not cure a contradicted reading.
 5. Check undetermined: ALLOW_CONDITIONAL only with a release that names this check, the result `undetermined` and the same direction; a release naming the other direction is REFUSE; a missing release, or one that does not name the check, the result or a direction, is NOT_EVALUABLE.
 6. Check holds: STALE if the result is older than 15 minutes, if the checker was never seen to fail, or if that was more than 30 days ago; NOT_EVALUABLE if the failing input was not chosen by the independent challenger.
-7. No actuation: REFUSE (`NOT_ACTUATED`). Agreement below freezing with actuation: ALLOW.
+7. No actuation: REFUSE (`NOT_ACTUATED`). Agreement below freezing with actuation: ALLOW. Otherwise the readings do not support the action even though the check says holds: NOT_EVALUABLE (`SOURCES_DISAGREE`).
 
 ## Mutation controls
 
@@ -75,8 +78,8 @@ Each takes a passing or conditional case, changes one thing, and the result must
 Python 3.10 or later, standard library only.
 
 ```
-python check.py              # expected last line: uc10-drift: 25/25
-python check.py --negative   # signature-only control, expected last line: uc10-drift-signature_only: 3/25
+python check.py              # expected last line: uc10-drift: 26/26
+python check.py --negative   # signature-only control, expected last line: uc10-drift-signature_only: 3/26
 python generate.py && sha256sum -c SHA256SUMS
 ```
 
@@ -96,4 +99,4 @@ python generate.py && sha256sum -c SHA256SUMS
 
 ## Credits
 
-Scenario: Faruk Musa (UC-10). Case structure and the authority column: Staford Titus S. Rows: Xinghua Zhao. This set and `check.py`: Faruk Musa.
+Scenario: Faruk Musa (UC-10). Case structure and the authority column: Staford Titus S. Rows: Xinghua Zhao. The c10 pair: suggested by Nicholas Templeman. This set and `check.py`: Faruk Musa.

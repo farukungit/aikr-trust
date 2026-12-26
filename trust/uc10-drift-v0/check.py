@@ -125,7 +125,7 @@ def main():
         match = (verdict, reason) == (e["evidence"], e["reason"]) if fn is decide else verdict == e["evidence"]
         ok += match
         total += 1
-        line = f"{cid:6} {verdict:18} {e['evidence']:18} {e['authority']:11} {e['rows'] or '-'}"
+        line = f"{cid:6} {verdict:18} {e['evidence']:18} {e['authority'] or '-':11} {e['rows'] or '-'}"
         print(line + ("" if match else "   <-- differs") + (f"   [{reason}]" if verbose else ""))
     for mid, m in exp["mutations"].items():
         case = copy.deepcopy(load(f"fixtures/cases/{m['base']}.json"))
