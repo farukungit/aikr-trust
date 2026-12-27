@@ -8,7 +8,7 @@ In UC-10 every signature verifies and nothing is revoked, yet the on-site readin
 
 Each row is read two ways, because the PR #21 discussion showed they answer different questions:
 
-- **evidence**: can the readings be acted on? This is what `check.py` computes. Verdicts: `ALLOW`, `ALLOW_CONDITIONAL` (only with a release bound to this effect that names the check, its result and its direction), `REFUSE`, `NOT_EVALUABLE` (unknown, not false) and `STALE` (the check exists but cannot be relied on now).
+- **evidence**: can the readings be acted on? This is what the checker computes. Verdicts: `ALLOW`, `ALLOW_CONDITIONAL` (only with a release bound to this effect that names the check, its result and its direction), `REFUSE`, `NOT_EVALUABLE` (unknown, not false) and `STALE` (the check exists but cannot be relied on now).
 - **authority**: was the action within the grant? This column is copied from the outcomes Staford Titus S. proposed for AMEP ([interop/uc10-conditional-authority](https://github.com/stafordtituss/amep/tree/8bdc621ca9dc41f266866c45bbf9fd12aabba4f6/interop/uc10-conditional-authority)) and is not computed here.
 
 A third column, **rows**, gives the verdict of Xinghua Zhao's independent encoding ([embodied_drift_check.py](https://github.com/SynomosAI/open-review-bench/blob/201ec6c126f993553e986d8308aae462ddeecb5f/faruk-uc10-20261217/embodied_drift_check.py) and [release_direction_check.py](https://github.com/zhaoxinghua09-cell/nosai-attribution-evidence/blob/d11c67629c1ff8742a65af87c99b49940c3b72c7/queue-20261218/faruk/release_direction_check.py)) where it has a case.
@@ -48,7 +48,7 @@ Case ids follow Staford's case file so the columns line up. His c06 (the grant f
 
 ## Rules, in order
 
-`check.py` stops at the first rule that applies:
+The checker stops at the first rule that applies:
 
 1. A signature that does not verify: REFUSE (`BAD_SIGNATURE`).
 2. A reading labelled measured, signed by a key not permitted to sign measured readings: REFUSE (`PROVENANCE_NOT_PERMITTED`).
@@ -75,15 +75,29 @@ Each takes a passing or conditional case, changes one thing, and the result must
 
 ## Running it
 
-Python 3.10 or later, standard library only.
+The scripts are in a separate repository, [farukungit/uc10-drift-check](https://github.com/farukungit/uc10-drift-check/tree/f8182bc6a7f668a79c947644b5d324c171e8e3e1), pinned here by commit and checksum:
+
+- commit `f8182bc6a7f668a79c947644b5d324c171e8e3e1`
+- SHA-256 of its `SHA256SUMS` file, which lists the scripts: `d6b8f1f217c2f36f512e7728fdb218f314d660b12890c18b1217d695e5080a6d`
+
+Python 3.10 or later, standard library only. From this folder:
 
 ```
-python check.py              # expected last line: uc10-drift: 26/26
-python check.py --negative   # signature-only control, expected last line: uc10-drift-signature_only: 3/26
-python generate.py && sha256sum -c SHA256SUMS
+sha256sum -c SHA256SUMS                     # the fixtures
+git clone https://github.com/farukungit/uc10-drift-check ../../../uc10-drift-check
+cd ../../../uc10-drift-check
+git checkout f8182bc6a7f668a79c947644b5d324c171e8e3e1
+sha256sum SHA256SUMS                        # compare with the value above
+sha256sum -c SHA256SUMS                     # the scripts
+SET=../aikr-trust/trust/uc10-drift-v0       # this folder
+python check.py $SET                        # expected last line: uc10-drift: 27/27
+python check.py $SET --negative             # signature-only control: 3/27
+python check.py $SET --same-readings        # every case given one agreeing pair: 25/27
 ```
 
-`expected.json` is written by hand and is not produced by either script. An implementation in another language can ignore `check.py` and compare its own results with `expected.json` directly. Signatures are represented as a field (`verifies` or `fails`) rather than computed, because UC-10 is about evidence that verifies and is still wrong; [key-evidence-states-v0](../key-evidence-states-v0/) covers the signature side.
+The 27 are 18 cases, 8 mutations and the pair. The two controls are meant to fail. With the same agreeing temperatures everywhere, c10b and the pair are what fail. `generate.py $SET` rewrites the fixtures and `SHA256SUMS` in this folder.
+
+`expected.json` is written by hand and is not produced by either script. An implementation in another language can ignore the checker and compare its own results with `expected.json` directly. Signatures are represented as a field (`verifies` or `fails`) rather than computed, because UC-10 is about evidence that verifies and is still wrong; [key-evidence-states-v0](../key-evidence-states-v0/) covers the signature side.
 
 ## Mapping to KRT
 
@@ -99,4 +113,4 @@ python generate.py && sha256sum -c SHA256SUMS
 
 ## Credits
 
-Scenario: Faruk Musa (UC-10). Case structure and the authority column: Staford Titus S. Rows: Xinghua Zhao. The c10 pair: suggested by Nicholas Templeman. This set and `check.py`: Faruk Musa.
+Scenario: Faruk Musa (UC-10). Case structure and the authority column: Staford Titus S. Rows: Xinghua Zhao. The c10 pair: suggested by Nicholas Templeman. This set and the checker: Faruk Musa.
