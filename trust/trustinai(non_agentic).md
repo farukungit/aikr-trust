@@ -71,8 +71,11 @@ D1 to D5 are "what was checked", D6 is "who checked it" and D8 is "who answers f
 
 ## First notes on KRT for non-agentic systems
 
-- **Carry over as they are:** `krt:Artefact` and `krt:ArtefactIntegrity` ("the artefact is the right version") for D1. `krt:Verdict` ("a signed finding about something") for an evaluation result, with `krt:issuedBy` for D6. `krt:SelfAsserted` and `krt:ThirdPartyAttested` distinguish a developer's own figures from an independent evaluation. `krt:AccountabilityRecord` and `krt:Responsibility` for D8, with `krt:Unknown` when no answerable party is named.
-- **Need a different reading:** `krt:RelyingParty` is the clinician, institution or person who acts on the model's output, and `krt:Operator` is whoever runs the model, who may not be the party that answers for its use.
+- **Carry over as they are:** `krt:Artefact` and `krt:ArtefactIntegrity` ("the artefact is the right version") for D1. `krt:SelfAsserted` and `krt:ThirdPartyAttested` distinguish a developer's own figures from an independent evaluation. `krt:Unknown` for D8 when no answerable party is named.
+- **Need a different reading:** `krt:RelyingParty` is the clinician, institution or person who acts on the model's output, and `krt:Operator` is whoever runs the model, who may not be the party that answers for its use. Three more terms change as follows:
+  - `krt:Verdict` is defined as a signed finding. Published evaluations like the ones above are not signed records, so the term would have to cover an unsigned published result, or apply only once the party that ran the evaluation (D6) signs it.
+  - `krt:Responsibility` is defined as a named party answering for an action. Here the party answers for a model in use, over a period and not for one action (D8).
+  - `krt:AccountabilityRecord` states who answers for an action. Here it would state who answers for a model in use, and in what role (D8).
 - **Do not apply:** `krt:Principal`, `krt:Mandate` and `krt:Delegation`, since no authority is delegated to the model.
 - **Missing:** a way to describe the evaluation data and what it held fixed or never varied (D2 to D4), and a dated result for a check run against an input built to make it fail (D5). The closest existing term is `krt:stopChannelTested`, a date on which a control was tested.
 
