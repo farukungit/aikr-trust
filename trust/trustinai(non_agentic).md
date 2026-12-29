@@ -36,7 +36,7 @@ DeGrave A. J., Janizek J. D., Lee S.-I. (2021). AI for radiographic COVID-19 det
 
 - **What happened:** models that scored well at detecting COVID-19 on chest radiographs relied on features of how and where the images were collected, rather than on signs of the disease, and performed worse on data from other sources.
 - **Why the evaluation misled:** the positive and negative examples came from different sources, so the source itself predicted the label in the test data as well as in the training data.
-- **What a record would have needed:** whether the label could be predicted from the data source alone, and whether the model had been run on data where source and label are not linked. The authors ask for external validation before such systems are used in other hospitals.
+- **What a record would have needed:** whether the label could be predicted from the data source alone, and whether the model had been run on data where source and label are not linked. The authors warn that testing on external data is not enough by itself, because a shortcut can also hold at a new hospital. They call for explainable AI as well as external validation.
 
 ### NA-03 A deployed sepsis model whose independent result differed from the developer's
 
@@ -56,7 +56,7 @@ Each dimension names something a trust judgement about a non-agentic model rests
 | D2 | Evaluation data | The data the result was measured on: source, sites, period and population. | NA-01, NA-03 |
 | D3 | Held fixed | Factors that were the same in the training and test data, such as site, device, collection protocol or label prevalence. | NA-01, NA-02 |
 | D4 | Never varied | Factors the evaluation never varied, so the result cannot speak to them. | NA-01, NA-02 |
-| D5 | Shortcut check | Whether the model was run on data built so that a known shortcut no longer predicts the label, with the result (`holds`, `does not hold`, `undetermined` or `not performed`) and the date it was last run. | NA-01, NA-02 |
+| D5 | Shortcut check | Whether the model was run on data built so that a known shortcut no longer predicts the label, with the result (`holds`, `does not hold`, `undetermined` or `not performed`) and the date it was last run. A good result on external data does not answer this by itself. | NA-01, NA-02 |
 | D6 | Who ran the evaluation | The party that ran it and reported it, and whether it is the developer or independent of the developer. | NA-03 |
 | D7 | Conditions of use | The population and threshold in use, compared with those in the evaluation. | NA-03 |
 | D8 | Who answers for the model in use | The party that put the model into use and the role it answers in, or `unknown`. | NA-03 |
