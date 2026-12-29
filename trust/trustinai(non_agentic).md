@@ -14,11 +14,13 @@ The first contribution looks at one kind of failure: people relied on a model be
 
 ## Three things a record keeps apart
 
-The discussion on public-aikr in December 2026 (thread "[trust-kr] Offer to work on Trust in AI (non-agentic)") settled on keeping three facts separate in a trust record. Kenne Ives proposed the separation for agents and tools, Stephen D. Smith added that a checker's signature is evidence about the check and does not authorise the thing checked, and Larry Lewis suggested the same separation for this file. The wording for the report is being settled in aikr-trust issue #27. For a model that is not an agent, the three facts read as follows:
+The discussion on public-aikr in December 2026 (thread "[trust-kr] Offer to work on Trust in AI (non-agentic)") supported keeping three facts separate in a trust record. Kenne Ives proposed the separation for agents and tools, Stephen D. Smith added that a checker's signature is evidence about the check and does not authorise the thing checked, and Larry Lewis suggested the same separation for this file. The reading of "what was checked" for models, in item 1, is also Stephen D. Smith's. The wording for the report is being settled in aikr-trust issue #27. For a model that is not an agent, the three facts read as follows:
 
 1. **What was checked:** the exact model version, and the evaluation basis: the data, what the evaluation held fixed, what it never varied, and when it was last run against data built to break a known shortcut.
 2. **Who checked it:** the party that ran the evaluation and reported the result.
-3. **Who answers for the model in use:** the party that put the model into use, and the role it answers in. When that party is not known, the record says so and does not infer it from the first two.
+3. **Who answers for the model in use:** the party or parties that answer for it, and in what role. When that is not known, the record says so and does not infer it from the first two.
+
+Who that party must be is still open. Stephen D. Smith suggested on the list that it is whoever put the model into use. Issue #27 lists the question as not settled, and it is planned for the call on 26 January 2027.
 
 ## Cases
 
@@ -59,7 +61,7 @@ Each dimension names something a trust judgement about a non-agentic model rests
 | D5 | Shortcut check | Whether the model was run on data built so that a known shortcut no longer predicts the label, with the result (`holds`, `does not hold`, `undetermined` or `not performed`) and the date it was last run. A good result on external data does not answer this by itself. | NA-01, NA-02 |
 | D6 | Who ran the evaluation | The party that ran it and reported it, and whether it is the developer or independent of the developer. | NA-03 |
 | D7 | Conditions of use | The population and threshold in use, compared with those in the evaluation. | NA-03 |
-| D8 | Who answers for the model in use | The party that put the model into use and the role it answers in, or `unknown`. | NA-03 |
+| D8 | Who answers for the model in use | The party or parties that answer for it, and in what role, or `unknown`. | NA-03 |
 
 D1 to D5 are "what was checked", D6 is "who checked it" and D8 is "who answers for the model in use". D7 links the first to the third: it is where the conditions that were checked meet the conditions of use.
 
@@ -99,3 +101,4 @@ Listed in the [AIKR CG artefact inventory](https://w3c-cg.github.io/aikr/invento
 
 - Faruk Musa: scope, cases NA-01 to NA-03, the first list of dimensions and the KRT notes (December 2026).
 - Kenne Ives, Stephen D. Smith and Larry Lewis: the three-part separation, from the public-aikr discussion (December 2026).
+- Stephen D. Smith: the reading of "what was checked" for models, from the same discussion.
