@@ -30,7 +30,7 @@ Zech J. R., Badgeley M. A., Liu M., Costa A. B., Titano J. J., Oermann E. K. (20
 
 - **What happened:** CNNs trained to detect pneumonia on chest radiographs from one or two hospital systems were tested on held-out images from the same systems and on images from other systems. Internal performance was better than external performance in 3 of 5 comparisons. A model trained jointly on two systems reached an internal AUC of 0.931 and an external AUC of 0.815.
 - **Why the evaluation misled:** a CNN could identify the source hospital of an image with 95.6% to 99.98% accuracy, and pneumonia prevalence differed sharply between the hospitals (34.2% in one, about 1% in the others). A model that ignored the images and used only each hospital's prevalence reached an AUC of 0.861 on the joint test set.
-- **What a record would have needed:** that the test set shared sites, devices and prevalence with the training set (held fixed), that the model had not been tested on a site it was not trained on (never varied), and the external result once it was.
+- **What a record would have needed:** that the internal test set shared sites, devices and prevalence with the training set (held fixed), that it had no images from any other hospital system, and the external result once there was one.
 
 ### NA-02 COVID-19 detectors that learned how the data was collected
 
@@ -56,8 +56,8 @@ Each dimension names something a trust judgement about a non-agentic model rests
 |---|---|---|---|
 | D1 | Model identity | The exact model version or digest that was evaluated, and the date. A result for one version says nothing about the next. | all |
 | D2 | Evaluation data | The data the result was measured on: source, sites, period and population. | NA-01, NA-03 |
-| D3 | Held fixed | Factors that were the same in the training and test data, such as site, device, collection protocol or label prevalence. | NA-01, NA-02 |
-| D4 | Never varied | Factors the evaluation never varied, so the result cannot speak to them. | NA-01, NA-02 |
+| D3 | Held fixed | Factors that were the same in the training and test data, such as site, device, collection protocol or label prevalence. They may vary inside the data, but in the same way in both parts. Example: in NA-02 the link between source and label was the same in both. | NA-01, NA-02 |
+| D4 | Never varied | Factors that had only one value in the whole evaluation, so the result cannot speak to other values. Example: the independent evaluation in NA-03 was run at one health system. | NA-03 |
 | D5 | Shortcut check | Whether the model was run on data built so that a known shortcut no longer predicts the label, with the result (`holds`, `does not hold`, `undetermined` or `not performed`) and the date it was last run. A good result on external data does not answer this by itself. | NA-01, NA-02 |
 | D6 | Who ran the evaluation | The party that ran it and reported it, and whether it is the developer or independent of the developer. | NA-03 |
 | D7 | Conditions of use | The population and threshold in use, compared with those in the evaluation. | NA-03 |
@@ -67,7 +67,7 @@ D1 to D5 are "what was checked", D6 is "who checked it" and D8 is "who answers f
 
 ## Relation to UC-10
 
-[UC-10](trustusecases.md) (physical evidence that is signed but no longer true) asks for the date a plausibility check was last run against an input built to make it fail, and for the check's result to be `holds`, `does not hold`, `undetermined` or `not performed`. D5 is the same field for a model: a shortcut check that has never been run against a case built to break it gives no evidence that it would catch the shortcut. In UC-10 the evidence drifts away from the physical world after it was signed. In the cases here, the evaluation never covered the conditions of use, so the result was out of date from the start. The [UC-10 test set](uc10-drift-v0/) shows how such a field can be checked against expected results.
+[UC-10](trustusecases.md) (physical evidence that is signed but no longer true) asks for the date a plausibility check was last run against an input built to make it fail, and for the check's result to be `holds`, `does not hold`, `undetermined` or `not performed`. D5 is the same field for a model: a shortcut check that has never been run against a case built to break it gives no evidence that it would catch the shortcut. In UC-10 the evidence drifts away from the physical world after it was signed. In the cases here, the result never covered the conditions of use. The [UC-10 test set](uc10-drift-v0/) shows how such a field can be checked against expected results.
 
 ## First notes on KRT for non-agentic systems
 
