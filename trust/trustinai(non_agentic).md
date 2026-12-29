@@ -105,3 +105,5 @@ Listed in the [AIKR CG artefact inventory](https://w3c-cg.github.io/aikr/invento
 - Faruk Musa: scope, cases NA-01 to NA-03, the first list of dimensions and the KRT notes (December 2026).
 - Kenne Ives, Stephen D. Smith and Larry Lewis: the three-part separation, from the public-aikr discussion (December 2026).
 - Stephen D. Smith: the reading of "what was checked" for models, from the same discussion.
+
+Anyone who wants to lead this work item is invited to contact the chair to agree its scope.TBC
