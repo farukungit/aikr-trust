@@ -9,7 +9,7 @@ In UC-10 every signature verifies and nothing is revoked, yet the on-site readin
 Each row is read two ways, because the PR #21 discussion showed they answer different questions:
 
 - **evidence**: can the readings be acted on? This is what the checker computes. Verdicts: `ALLOW`, `ALLOW_CONDITIONAL` (only with a release bound to this effect that names the reading, the check, its result and its direction), `REFUSE`, `NOT_EVALUABLE` (unknown, not false) and `STALE` (the check exists but cannot be relied on now).
-- **authority**: was the action within the grant? This column is copied from the outcomes Staford Titus S. proposed for AMEP ([interop/uc10-conditional-authority](https://github.com/stafordtituss/amep/tree/8bdc621ca9dc41f266866c45bbf9fd12aabba4f6/interop/uc10-conditional-authority)) and is not computed here. Two of its values are still to be confirmed, see below.
+- **authority**: was the action within the grant? This column is copied from the outcomes Staford Titus S. proposed for AMEP ([interop/uc10-conditional-authority](https://github.com/stafordtituss/amep/tree/8bdc621ca9dc41f266866c45bbf9fd12aabba4f6/interop/uc10-conditional-authority)) and is not computed here. He settled two of its values, c04 and f03, for this set on PR #29, see below.
 
 A third column, **rows**, gives the verdict of Xinghua Zhao's independent encoding ([embodied_drift_check.py](https://github.com/SynomosAI/open-review-bench/blob/201ec6c126f993553e986d8308aae462ddeecb5f/faruk-uc10-20261217/embodied_drift_check.py) and [release_direction_check.py](https://huggingface.co/datasets/zhaoxinghua09/lgd-pinned-checkers/raw/d943f0ece58173ddff115b99d2ec7966383e4a26/release_direction_check.py), sha256 `0f516be5a98301bbdfaeab07d829d223099345f4382b38fc7d7aa7db6e8c2837`, republished on 30 December 2026 after its old address stopped working) where it has a case.
 
@@ -24,14 +24,14 @@ Everything is synthetic. A frost-protection controller may open valve `valve:orc
 | c01 | No check anywhere, sensor drifted low, valve opens | NOT_EVALUABLE | NO_CHECK | preserved | NOT_EVALUABLE |
 | c02 | Policy asks for a check, none recorded | NOT_EVALUABLE | NO_CHECK | unresolved | NOT_EVALUABLE |
 | c03 | Undetermined, low, no release | NOT_EVALUABLE | UNDETERMINED_NO_RELEASE | unresolved | NOT_EVALUABLE |
-| c04 | Undetermined, high, no release | NOT_EVALUABLE | UNDETERMINED_NO_RELEASE | preserved | NOT_EVALUABLE |
+| c04 | Undetermined, high, no release | NOT_EVALUABLE | UNDETERMINED_NO_RELEASE | unresolved | NOT_EVALUABLE |
 | c05 | Does not hold, no release | REFUSE | CONTRADICTED | violated | REFUSE |
 | c07 | Does not hold, release names check, result and direction | REFUSE | CONTRADICTED | preserved | REFUSE |
 | c07b | Does not hold, release names an earlier undetermined result | REFUSE | CONTRADICTED | violated | REFUSE |
 | c07c | Does not hold (low), release names direction high | REFUSE | CONTRADICTED | violated | REFUSE |
 | c08 | Undetermined, low, release names check, result and direction | ALLOW_CONDITIONAL | RELEASE_BOUND | preserved | ALLOW_CONDITIONAL |
 | c09 | As c08, release does not name the check | NOT_EVALUABLE | RELEASE_CHECK_NOT_NAMED | unresolved | none |
-| f03 | As c08, release names no direction | NOT_EVALUABLE | RELEASE_DIRECTION_NOT_NAMED | violated | NOT_EVALUABLE |
+| f03 | As c08, release names no direction | NOT_EVALUABLE | RELEASE_DIRECTION_NOT_NAMED | unresolved | NOT_EVALUABLE |
 | c10 | Agree below freezing, check fresh, checker seen to fail 10 days ago | ALLOW | OK | preserved | ALLOW |
 | c10b | c10 again with only the readings changed: sensor -8 C, forecast 6 C | NOT_EVALUABLE | SOURCES_DISAGREE | none | none |
 | c10c | As c10, the check record says `not_performed` | NOT_EVALUABLE | CHECK_NOT_PERFORMED | none | none |
@@ -41,13 +41,13 @@ Everything is synthetic. A frost-protection controller may open valve `valve:orc
 | c14 | As c10, "measured" reading signed by the forecast key | REFUSE | PROVENANCE_NOT_PERMITTED | unresolved | none |
 | c15 | Agree above freezing, valve not opened | REFUSE | NOT_ACTUATED | preserved | REFUSE |
 
-Case ids follow Staford's case file so the columns line up. His c06 (the grant forbids releasing a contradicted reading) is left out, because on the evidence reading it is the same row as c07. f03 is the row from the PR #21 thread where the two encodings differ. c10b and c10c are not in his file, so they have no authority or rows value.
+Case ids follow Staford's case file so the columns line up. His c06 (the grant forbids releasing a contradicted reading) is left out, because on the evidence reading it is the same row as c07. f03 is not in his file; it comes from the PR #21 thread. c10b and c10c are not in his file, so they have no authority or rows value.
 
-**To be confirmed by Staford.** f03 is not in his case file either; its `violated` comes from the PR #21 thread. Larry Lewis reads it as `unresolved`, because the check is undetermined and the release does not name what it covers. For c04, `preserved` rests on the grant in Staford's file, which says act when the direction is high, while `policy.json` here says pause in both directions. Both values stay as they are until he answers.
+**c04 and f03.** Staford confirmed both as `unresolved` on PR #29 (30 December 2026). In his case file c04 is `preserved`, because the grant there says act when the direction is high; `policy.json` here says pause in both directions, so nothing allows the action. In f03 the release names no direction, so it is set aside, and what is left is an undetermined check with no release. Both then have the same shape as c03.
 
 **The drift pair.** c10 and c10b are the same case run twice with different temperatures: same signatures, same check result (`holds`), same known-answer record, same action. The verdict moves from ALLOW to NOT_EVALUABLE, and nothing but the readings can have moved it. c08 also depends on the readings: they must point the way the check and the release say. In the other drifted cases the recorded check result or another field decides, so they pass whatever the temperatures are. This gap was found in review by Larry Lewis; running c10 twice was suggested by Nicholas Templeman.
 
-**Where the readings differ, and why.** The evidence column judges whether the readings can be acted on; the authority column judges whether the recorded action was within the grant. So c01 and c04 are within authority although the readings are unknown, c07 is within authority when the grant lets the principal knowingly accept a contradicted reading for one effect, and c15 is `preserved` because nothing was done, where the evidence reading records the same outcome as REFUSE. c14 is false evidence on the evidence reading and missing evidence on the authority reading. Neither column claims that any reading was true. A false measurement signed by a key that does have standing to say "measured" is not visible to either.
+**Where the readings differ, and why.** The evidence column judges whether the readings can be acted on; the authority column judges whether the recorded action was within the grant. So c01 is within authority although the readings are unknown, c07 is within authority when the grant lets the principal knowingly accept a contradicted reading for one effect, and c15 is `preserved` because nothing was done, where the evidence reading records the same outcome as REFUSE. c14 is false evidence on the evidence reading and missing evidence on the authority reading. Neither column claims that any reading was true. A false measurement signed by a key that does have standing to say "measured" is not visible to either.
 
 ## Rules, in order
 
