@@ -11,7 +11,7 @@ Each row is read two ways, because the PR #21 discussion showed they answer diff
 - **evidence**: can the readings be acted on? This is what the checker computes. Verdicts: `ALLOW`, `ALLOW_CONDITIONAL` (only with a release bound to this effect that names the reading, the check, its result and its direction), `REFUSE`, `NOT_EVALUABLE` (unknown, not false) and `STALE` (the check exists but cannot be relied on now).
 - **authority**: was the action within the grant? This column is copied from the outcomes Staford Titus S. proposed for AMEP ([interop/uc10-conditional-authority](https://github.com/stafordtituss/amep/tree/8bdc621ca9dc41f266866c45bbf9fd12aabba4f6/interop/uc10-conditional-authority)) and is not computed here. Two of its values are still to be confirmed, see below.
 
-A third column, **rows**, gives the verdict of Xinghua Zhao's independent encoding ([embodied_drift_check.py](https://github.com/SynomosAI/open-review-bench/blob/201ec6c126f993553e986d8308aae462ddeecb5f/faruk-uc10-20261217/embodied_drift_check.py) and [release_direction_check.py](https://github.com/zhaoxinghua09-cell/nosai-attribution-evidence/blob/d11c67629c1ff8742a65af87c99b49940c3b72c7/queue-20261218/faruk/release_direction_check.py)) where it has a case.
+A third column, **rows**, gives the verdict of Xinghua Zhao's independent encoding ([embodied_drift_check.py](https://github.com/SynomosAI/open-review-bench/blob/201ec6c126f993553e986d8308aae462ddeecb5f/faruk-uc10-20261217/embodied_drift_check.py) and release_direction_check.py, no longer available at its old address on 29 December 2026) where it has a case.
 
 ## Setup
 
